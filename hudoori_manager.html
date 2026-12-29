@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08713b">
+<title>حضوري - الإدارة</title>
+<style>
+:root{--green:#08713b;--dark:#07552e;--yellow:#ffca05;--bg:#f3f7f4;--ink:#202820;--muted:#718078;--line:#e5ece7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:19px 17px 25px;border-radius:0 0 27px 27px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;font-weight:800}.sub{font-size:13px;color:#ffe16b;margin-top:5px}
+.badge{border:2px solid var(--yellow);border-radius:50%;width:47px;height:47px;display:grid;place-items:center;font-weight:bold}
+.wrap{max-width:850px;margin:17px auto;padding:0 13px 95px}
+.panel{background:#fff;border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 3px 14px #183b240a}
+.welcome{background:linear-gradient(135deg,#08713b,#07552e);color:#fff;border-radius:18px;padding:19px;margin-bottom:15px}
+.welcome h2{margin:7px 0;font-size:21px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+label{display:block;font-size:13px;font-weight:700;margin-top:10px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce6df;border-radius:10px;margin:6px 0 8px;font:inherit;background:white;color:var(--ink)}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:25px;background:var(--yellow);color:#07552e;padding:14px;font-size:16px;font-weight:800;margin-top:10px}
+.small{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font-weight:700}
+.alt{background:#e7f4eb;color:var(--green)}.danger{background:#fff0ef;color:#a52b24}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{border:0;background:white;border-radius:18px;min-height:105px;box-shadow:0 3px 14px #183b2410;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#303832;font-weight:700}
+.ico{width:43px;height:43px;border-radius:14px;background:#e7f4eb;color:var(--green);display:grid;place-items:center;font-size:23px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#e7f4eb;border-radius:14px;padding:13px}.stat:nth-child(3),.stat:nth-child(4){background:#fff5d6}
+.stat b{display:block;font-size:25px;color:var(--green);margin:7px 0}.stat:nth-child(3) b,.stat:nth-child(4) b{color:#8b6900}
+.list{padding:12px 0;border-bottom:1px solid #edf1ed;font-size:14px;line-height:1.8}.list:last-child{border:0}
+.tag{display:inline-block;border-radius:20px;background:#e7f4eb;color:var(--green);padding:3px 9px;font-size:11px;font-weight:bold}
+.hidden{display:none!important}.notice{background:#fff5d6;border:1px solid #f1d36a;padding:11px;border-radius:12px;font-size:12px;line-height:1.7;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-radius:22px 22px 0 0;box-shadow:0 -3px 20px #00000010;display:flex;justify-content:space-around;padding:9px 3px max(9px,env(safe-area-inset-bottom));z-index:3}
+nav button{border:0;background:none;color:#7c8780;font-size:11px;font-weight:700;padding:5px}nav button.active{color:var(--green)}nav span{display:block;font-size:20px;margin-bottom:2px}
+h3{margin:4px 0 12px}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">حضوري</div><div class="sub">لوحة الإدارة الذكية</div></div><div class="badge">ح</div></header>
+<div class="wrap">
+<section id="login" class="panel">
+<h3>دخول الإدارة</h3><p class="muted">هذه الواجهة مخصصة لحساب المدير المعتمد.</p>
+<label>رقم الهاتف</label><input id="phone" type="tel" inputmode="tel" placeholder="7XXXXXXXX">
+<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+<button class="primary" id="loginBtn">دخول لوحة الإدارة</button><p id="loginMsg" class="muted"></p>
+</section>
+<section id="app" class="hidden">
+<div class="welcome"><div style="color:#ffe16b;font-size:12px;font-weight:bold">● لوحة الإدارة</div><h2 id="hello">مرحباً</h2><div id="today" style="font-size:13px;color:#dcebe2"></div></div>
+<div class="stats">
+<div class="stat">إجمالي الموظفين<b id="totalEmployees">—</b><small>حساب موظف</small></div>
+<div class="stat">حضور اليوم<b id="presentToday">—</b><small>تسجيلات حضور</small></div>
+<div class="stat">انصراف اليوم<b id="outToday">—</b><small>تسجيلات انصراف</small></div>
+<div class="stat">طلبات معلقة<b id="pendingCount">—</b><small>تحتاج مراجعة</small></div>
+</div>
+<div class="grid">
+<button class="tile" data-page="employees"><span class="ico">♙</span>إدارة الموظفين</button>
+<button class="tile" data-page="attendance"><span class="ico">◷</span>الحضور والانصراف</button>
+<button class="tile" data-page="requests"><span class="ico">▤</span>طلبات الإجازات والسلف</button>
+<button class="tile" data-page="reports"><span class="ico">▥</span>التقارير</button>
+<button class="tile" data-page="settings"><span class="ico">⚙</span>إعدادات الدوام</button>
+<button class="tile" id="logout"><span class="ico">↪</span>تسجيل خروج</button>
+</div>
+<section id="page" class="panel"><h3>آخر تسجيلات الحضور</h3><div id="recent" class="muted">جارٍ تحميل البيانات...</div></section>
+</section>
+</div>
+<nav id="nav" class="hidden">
+<button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
+<button data-page="employees"><span>♙</span>الموظفون</button>
+<button data-page="attendance"><span>◷</span>الحضور</button>
+<button data-page="requests"><span>▤</span>الطلبات</button>
+</nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,where,orderBy,limit,getDocs,addDoc,updateDoc,serverTimestamp,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const $=id=>document.getElementById(id);
+const ready=Object.values(firebaseConfig||{}).length>=6&&Object.values(firebaseConfig||{}).every(v=>typeof v==="string"&&v.trim()&&!/YOUR_|CHANGE_ME|ضع_|PROJECT_ID/i.test(v));
+if(!ready){$("loginMsg").textContent="بيانات Firebase غير مكتملة. ضع ملف firebase-config.js الصحيح بجانب هذا التطبيق.";$("loginBtn").disabled=true;throw new Error("Firebase config missing");}
+const mainApp=initializeApp(firebaseConfig,"hudoori-manager"),auth=getAuth(mainApp),db=getFirestore(mainApp);
+let user=null,profile=null,unsubs=[],employeesCache=[],attendanceCache=[],requestsCache=[];
+const cleanPhone=p=>p.replace(/[^0-9]/g,"");
+function phoneEmail(p){let d=cleanPhone(p).replace(/^0/,"");return "967"+d+"@hudoori.app"}
+function stopLive(){unsubs.forEach(f=>f());unsubs=[]}
+function say(id,t){$(id).textContent=t}
+function dateText(ts){try{return ts?.toDate?ts.toDate().toLocaleString("ar-YE"):"—"}catch{return "—"}}
+function dayStart(){let d=new Date();d.setHours(0,0,0,0);return d}
+function page(title,body){$("page").innerHTML=`<h3>${title}</h3>${body}`}
+$("today").textContent=new Intl.DateTimeFormat("ar-YE",{dateStyle:"full"}).format(new Date());
+$("loginBtn").onclick=async()=>{let p=$("phone").value.trim(),pw=$("password").value;if(!/^(?:0)?7\d{8}$/.test(cleanPhone(p))){say("loginMsg","أدخل رقم هاتف محلياً صحيحاً يبدأ بـ7.");return}if(!pw){say("loginMsg","أدخل كلمة المرور.");return}say("loginMsg","جارٍ التحقق...");try{await signInWithEmailAndPassword(auth,phoneEmail(p),pw)}catch(e){say("loginMsg","تعذر الدخول. تحقق من الرقم وكلمة المرور.")}};
+onAuthStateChanged(auth,async u=>{stopLive();user=u;if(!u){$("login").classList.remove("hidden");$("app").classList.add("hidden");$("nav").classList.add("hidden");return}
+try{let s=await getDoc(doc(db,"users",u.uid));if(!s.exists()||s.data().role!=="admin")throw new Error("هذا الحساب ليس حساب مدير.");profile=s.data();$("hello").textContent="مرحباً، "+(profile.name||"المدير");$("login").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");startLive();await go("home")}catch(e){await signOut(auth);say("loginMsg",e.message||"تعذر تحميل ملف المدير.");$("login").classList.remove("hidden")}});
+function startLive(){
+ const q1=query(collection(db,"users"),where("role","==","employee"));
+ unsubs.push(onSnapshot(q1,s=>{employeesCache=s.docs.map(d=>({id:d.id,...d.data()}));say("totalEmployees",employeesCache.length);if($("pageTitle")&&$("pageTitle").textContent==="إدارة الموظفين")renderEmployees()}));
+ const q2=query(collection(db,"attendance"),orderBy("createdAt","desc"),limit(250));
+ unsubs.push(onSnapshot(q2,s=>{attendanceCache=s.docs.map(d=>({id:d.id,...d.data()}));let start=dayStart().getTime(),today=attendanceCache.filter(x=>x.createdAt?.toDate&&x.createdAt.toDate().getTime()>=start);say("presentToday",today.filter(x=>x.type==="in").length);say("outToday",today.filter(x=>x.type==="out").length);if($("pageTitle")&&$("pageTitle").textContent==="سجل الحضور والانصراف")renderAttendance();if($("pageTitle")&&$("pageTitle").textContent==="آخر تسجيلات الحضور")renderRecent()}));
+ const q3=query(collection(db,"requests"),orderBy("createdAt","desc"),limit(250));
+ unsubs.push(onSnapshot(q3,s=>{requestsCache=s.docs.map(d=>({id:d.id,...d.data()}));say("pendingCount",requestsCache.filter(x=>x.status==="pending").length);if($("pageTitle")&&$("pageTitle").textContent==="الطلبات")renderRequests()}));
+}
+function renderRecent(){let a=attendanceCache.slice(0,8);$("recent").innerHTML=a.length?a.map(x=>`<div class="list"><b>${esc(x.name||"موظف")}</b> — ${x.type==="in"?"حضور":"انصراف"}<br><span class="muted">${dateText(x.createdAt)}</span></div>`).join(""):"لا توجد تسجيلات بعد."}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderEmployees(){let el=$("employeeList");if(!el)return;el.innerHTML=employeesCache.length?employeesCache.map(x=>`<div class="list"><b>${esc(x.name||"بدون اسم")}</b> <span class="tag">${esc(x.job||"موظف")}</span><br><span class="muted">${esc(x.phone||"")} · ${x.active===false?"موقوف":"نشط"} · الراتب: ${esc(x.salary||"غير محدد")}</span><div class="row"><button class="small alt" data-edit="${x.id}">تعديل البيانات</button><button class="small ${x.active===false?"":"danger"}" data-toggle="${x.id}" data-active="${x.active===false?"true":"false"}">${x.active===false?"تفعيل الحساب":"إيقاف الحساب"}</button></div></div>`).join(""):"<div class='empty'>لا يوجد موظفون حتى الآن.</div>";
+el.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editEmployee(b.dataset.edit));el.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggleEmployee(b.dataset.toggle,b.dataset.active==="true"))}
+function employeesPage(){page("إدارة الموظفين",`<button class="small" id="addEmployee">＋ إضافة موظف</button><div id="employeeList"></div>`);$("addEmployee").onclick=addEmployeeForm;renderEmployees()}
+function addEmployeeForm(x=null){page(x?"تعديل بيانات الموظف":"إضافة موظف جديد",`<label>اسم الموظف</label><input id="eName" value="${esc(x?.name||"")}" placeholder="الاسم الكامل"><label>رقم الهاتف</label><input id="ePhone" inputmode="tel" value="${esc(x?.phone||"")}" placeholder="7XXXXXXXX" ${x?"disabled":""}><label>الوظيفة</label><input id="eJob" value="${esc(x?.job||"")}" placeholder="مثلاً: موظف"><label>الراتب الشهري (اختياري)</label><input id="eSalary" type="number" min="0" value="${esc(x?.salary||"")}" placeholder="بالريال اليمني"><div class="row"><div><label>بداية الدوام</label><input id="eStart" type="time" value="${esc(x?.workStart||"08:00")}"></div><div><label>نهاية الدوام</label><input id="eEnd" type="time" value="${esc(x?.workEnd||"16:00")}"></div></div>${x?"":'<label>كلمة المرور الأولية</label><input id="ePassword" type="password" minlength="6" placeholder="6 أحرف أو أرقام على الأقل">'}<button class="primary" id="saveEmployee">${x?"حفظ التعديلات":"إنشاء حساب الموظف"}</button><button class="small alt" id="cancelEmployee" style="width:100%;margin-top:8px">رجوع للموظفين</button><p id="employeeMsg" class="muted"></p><div class="notice">يُنشأ الحساب بصلاحية موظف فقط. أعطِ الموظف رقم هاتفه وكلمة المرور الأولية بشكل خاص.</div>`);
+$("cancelEmployee").onclick=employeesPage;$("saveEmployee").onclick=()=>saveEmployee(x)}
+async function saveEmployee(old){let name=$("eName").value.trim(),phone=$("ePhone").value.trim(),job=$("eJob").value.trim(),salary=$("eSalary").value,workStart=$("eStart").value,workEnd=$("eEnd").value;if(!name){say("employeeMsg","اكتب اسم الموظف.");return}if(!old&&!/^(?:0)?7\d{8}$/.test(cleanPhone(phone))){say("employeeMsg","رقم الهاتف غير صحيح.");return}
+try{$("saveEmployee").disabled=true;say("employeeMsg",old?"جارٍ الحفظ...":"جارٍ إنشاء الحساب...");if(old){await updateDoc(doc(db,"users",old.id),{name,job,salary,workStart,workEnd,updatedAt:serverTimestamp()});say("employeeMsg","تم تحديث بيانات الموظف.");setTimeout(employeesPage,700);return}
+let pw=$("ePassword").value;if(pw.length<6){say("employeeMsg","كلمة المرور يجب ألا تقل عن 6 أحرف.");$("saveEmployee").disabled=false;return}
+const secondaryName="employee-creator-"+Date.now(),secondary=initializeApp(firebaseConfig,secondaryName),secondaryAuth=getAuth(secondary);
+try{let cred=await createUserWithEmailAndPassword(secondaryAuth,phoneEmail(phone),pw);await setDoc(doc(db,"users",cred.user.uid),{name,phone:cleanPhone(phone),job,salary,workStart,workEnd,role:"employee",active:true,createdAt:serverTimestamp(),createdBy:user.uid});await signOut(secondaryAuth);say("employeeMsg","تم إنشاء حساب الموظف وحفظ بياناته بنجاح.");setTimeout(employeesPage,1000)}finally{await secondary.delete()}}
+catch(e){$("saveEmployee").disabled=false;let m=e.code==="auth/email-already-in-use"?"هذا الرقم مسجل مسبقاً.":e.code==="auth/weak-password"?"كلمة المرور ضعيفة.":e.code==="permission-denied"?"رفضت قواعد Firestore العملية. يلزم ضبط صلاحيات المدير قبل الاستخدام.":(e.message||"حدث خطأ أثناء الحفظ.");say("employeeMsg",m)}}
+function editEmployee(id){let x=employeesCache.find(a=>a.id===id);if(x)addEmployeeForm(x)}
+async function toggleEmployee(id,active){try{await updateDoc(doc(db,"users",id),{active,updatedAt:serverTimestamp()});alert(active?"تم تفعيل حساب الموظف.":"تم إيقاف حساب الموظف.")}catch(e){alert("تعذر تحديث الحالة: "+e.message)}}
+function renderAttendance(){let el=$("attendanceList");if(!el)return;el.innerHTML=attendanceCache.length?attendanceCache.slice(0,150).map(x=>`<div class="list"><b>${esc(x.name||"موظف")}</b> — ${x.type==="in"?"حضور":"انصراف"}<br><span class="muted">${dateText(x.createdAt)}</span></div>`).join(""):"لا توجد سجلات."}
+function attendancePage(){page("سجل الحضور والانصراف",'<div class="muted">تتحدث القائمة تلقائياً عند وصول تسجيل جديد.</div><div id="attendanceList"></div>');renderAttendance()}
+function renderRequests(){let el=$("requestsList");if(!el)return;el.innerHTML=requestsCache.length?requestsCache.map(x=>`<div class="list"><b>${esc(x.name||"موظف")}</b> — ${x.type==="leave"?"طلب إجازة":"طلب سلفة"}<br>القيمة: ${esc(x.value||"—")}<br>التفاصيل: ${esc(x.details||"—")}<br><span class="tag">${x.status==="pending"?"قيد المراجعة":x.status==="approved"?"مقبول":"مرفوض"}</span><br><span class="muted">${dateText(x.createdAt)}</span>${x.status==="pending"?`<div class="row"><button class="small" data-approve="${x.id}">قبول</button><button class="small danger" data-reject="${x.id}">رفض</button></div>`:""}</div>`).join(""):"<div class='empty'>لا توجد طلبات.</div>";el.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>decideRequest(b.dataset.approve,"approved"));el.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>decideRequest(b.dataset.reject,"rejected"))}
+function requestsPage(){page("الطلبات",'<div class="muted">طلبات الموظفين تظهر هنا مباشرة.</div><div id="requestsList"></div>');renderRequests()}
+async function decideRequest(id,status){try{await updateDoc(doc(db,"requests",id),{status,reviewedBy:user.uid,reviewedAt:serverTimestamp()})}catch(e){alert("تعذر تحديث الطلب: "+e.message)}}
+function reportsPage(){let today=new Date().toLocaleDateString("ar-YE");page("التقارير",`<p class="muted">ملخص التسجيلات المحفوظة حالياً في قاعدة البيانات.</p><div class="stats"><div class="stat">الموظفون<b>${employeesCache.length}</b></div><div class="stat">سجلات الحضور<b>${attendanceCache.length}</b></div><div class="stat">الطلبات<b>${requestsCache.length}</b></div><div class="stat">طلبات معلقة<b>${requestsCache.filter(x=>x.status==="pending").length}</b></div></div><button class="primary" id="csvExport">تصدير سجل الحضور CSV</button><p class="muted">التاريخ: ${today}</p>`);$("csvExport").onclick=exportCSV}
+function exportCSV(){let rows=[["اسم الموظف","النوع","التاريخ"] ,...attendanceCache.map(x=>[x.name||"",x.type==="in"?"حضور":"انصراف",dateText(x.createdAt)])];let csv="\\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\n");let a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download="سجل_حضوري.csv";a.click();URL.revokeObjectURL(url)}
+function settingsPage(){page("إعدادات الدوام",`<p class="muted">وقت الدوام الافتراضي يضاف لكل موظف عند إنشاء حسابه. يمكنك تعديل وقت كل موظف من ملفه.</p><div class="notice">تنبيه: النسخة الحالية تعرض بيانات الدوام المحفوظة في ملف الموظف. احتساب التأخير والعقوبات يحتاج اعتماد سياسة الدوام قبل إضافته.</div>`)}
+async function go(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="home"){page("آخر تسجيلات الحضور",'<div id="recent" class="muted"></div>');renderRecent()}if(p==="employees")employeesPage();if(p==="attendance")attendancePage();if(p==="requests")requestsPage();if(p==="reports")reportsPage();if(p==="settings")settingsPage()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));$("logout").onclick=()=>signOut(auth);
+</script>
+</body></html>
